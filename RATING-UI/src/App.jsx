@@ -13,7 +13,7 @@ function App() {
       <button className='primary-btn' onClick={()=> setShowLogger(!showLogger)}>
         {showLogger ? 'Unmount Logger': 'Mount Logger'}
       </button>
-      {showLogger && <LifeCycleLogger />}
+      {showLogger && <LifeCycleLogger message="Hello prop" />}
     </div>
     </>
   )
