@@ -7,14 +7,13 @@ class LifeCycleLogger extends Component {
         this.state = {
             count: 0
         }
-        this.incrementCount = this.incrementCount.bind(this)
     }
 
     componentDidMount() {
         console.log("Component Mounted...")
     }
 
-    incrementCount(){
+    incrementCount = () => {
         this.setState((prevState)=> ({
             count: prevState.count + 1
         }))
