@@ -2,16 +2,19 @@ import { useState } from 'react'
 import reactLogo from './assets/react.svg'
 import viteLogo from '/vite.svg'
 import "../src/index.css"
-import NoteForm from './components/NoteForm'
+import LifeCycleLogger from './components/LifeCycleLogger'
 
 function App() {
-  const [notes, setNotes] = useState([])
+  const [showLogger, setShowLogger] = useState(false)
   return (
     <>
-      <div className='max-w-lg mx-auto mt-10 p-6 bg-gray-100 rounded-lg shadow-lg'>
-        <h2 className="text-2xl font-bold mb-4 text-center">📝 Notes App</h2>
-        <NoteForm notes={notes} setNotes={setNotes}/>
-      </div>
+    <div className='container'>
+      <h2>React Lifecycle Playground</h2>
+      <button className='primary-btn' onClick={()=> setShowLogger(!showLogger)}>
+        {showLogger ? 'Unmount Logger': 'Mount Logger'}
+      </button>
+      {showLogger && <LifeCycleLogger />}
+    </div>
     </>
   )
 }
