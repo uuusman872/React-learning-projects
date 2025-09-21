@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import NotesList from "./Noteslist"
 import TextInput from "./inputs/TextInput"
 import SelectInput from "./inputs/SelectInput"
@@ -40,6 +40,17 @@ const NoteForm = ({ notes, setNotes }) => {
     const deleteNote = (id)=> {
         setNotes(notes.filter((note)=> note.id !== id))
     }
+
+    useEffect(()=> {
+        console.log("[+] Loading note's from local storage")
+        const notes = JSON.parse(localStorage.getItem('notes'))
+        setNotes(notes)
+    }, [])
+
+    useEffect(()=>{
+        console.log("[+] Setting the notes in the local storage")
+        localStorage.setItem('notes', JSON.stringify(notes))
+    }, [notes])
 
     return <>
         <button onClick={() => setIsFormVisible(!isFormVisible)} className="

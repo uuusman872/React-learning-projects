@@ -5,7 +5,12 @@ import "../src/index.css"
 import NoteForm from './components/NoteForm'
 
 function App() {
-  const [notes, setNotes] = useState([])
+  const [notes, setNotes] = useState(()=> {
+    const notes = JSON.parse(localStorage.getItem('notes'))
+    return notes || []
+  })
+
+
   return (
     <>
       <div className='max-w-lg mx-auto mt-10 p-6 bg-gray-100 rounded-lg shadow-lg'>
