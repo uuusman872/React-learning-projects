@@ -3,7 +3,6 @@ import { Component } from "react";
 class LifeCycleLogger extends Component {
     constructor (props){ 
         super(props)
-        console.log("props: ", props)
         this.state = {
             count: 0
         }
@@ -11,6 +10,16 @@ class LifeCycleLogger extends Component {
 
     componentDidMount() {
         console.log("Component Mounted...")
+    }
+
+    componentDidUpdate (prevProps, prevState) {
+        if(prevState.count !== this.state.count){ 
+            console.log("[+] Component Updated...", this.state.count) 
+        }
+    }
+
+    componentWillUnmount(){
+        console.log("[+] Component will not mount")
     }
 
     incrementCount = () => {
