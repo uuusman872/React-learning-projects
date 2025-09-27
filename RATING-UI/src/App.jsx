@@ -2,10 +2,12 @@ import reactLogo from './assets/react.svg'
 import viteLogo from '/vite.svg'
 import "../src/index.css"
 import { useEffect, useState } from 'react'
-import CoinCard from './components/CoinCard'
-import LimitSelector from './components/LimitSelector'
-import FilterInput from './components/FilterInput'
-import SortSelector from './components/SortSelector'
+import HomePage from './pages/Home'
+import {Routes, Route} from "react-router"
+import AboutPage from './pages/About'
+import Header from './components/Header'
+import NotFoundPage from './pages/NotFoundPage'
+import CoinsDetails from './pages/CoinsDetails'
 
 const API_URL = import.meta.env.VITE_API_URL
 
@@ -20,6 +22,7 @@ function App() {
   useEffect(() => {
     const fetchCoin = async () => {
       try {
+        // await new Promise(resolve=> setTimeout(resolve, 2000)); 
         const res = await fetch(`${API_URL}&order=market_cap_desc&per_page=${limit}&page=1&sparkline=false`);
         if (!res.ok) throw new Error("Failed to fetch data");
         const data = await res.json()
@@ -34,52 +37,37 @@ function App() {
     fetchCoin()
   }, [limit])
 
-
-  const filteredCoins = coins.filter((coin) => {
-    return coin.name.toLowerCase().includes(filter.toLowerCase()) || coin.symbol.toLowerCase().includes(filter.toLowerCase())
-  }).slice().sort((a, b)=> {
-    switch(sortBy){
-      case "market_cap_desc":
-        return b.market_cap - a.market_cap
-      case "market_cap_asc":
-        return a.market_cap - b.market_cap
-      case "price_desc":
-        return b.current_price - a.current_price
-      case "price_asc":
-        return a.current_price - b.current_price
-      case "change_desc":
-        return b.price_change_percentage_24h - a.price_change_percentage_24h
-      case "change_asc":
-        return a.price_change_percentage_24h - b.price_change_percentage_24h
-
-    }
-  })
-
-
-
   return (
     <>
-      <h1>🚀 Crypto Dash</h1>
-      {loading && <div>Lading...</div>}
-      {error && <div className='error'> {error} </div>}
-      <div className='top-controls'>
-        <FilterInput filter={filter} onFilterChange={setFilter} />
-        <LimitSelector limit={limit} onLimitChange={setLimit} />
-        <SortSelector sortBy={sortBy} onSortChange={setSortBy} />
-      </div>
-      {
-        !loading && !error && (
-          <main className='grid'>
-            {filteredCoins.length > 0 ? filteredCoins.map((coin) => (
-              <CoinCard coin={coin} />
-            )) : <p> No matching coins</p>}
-          </main>
-        )
-      }
+    <Header />
+      <Routes>
+          <Route
+            path="/"
+            element={
+              <HomePage
+                coins={coins}
+                filter={filter}
+                setFilter={setFilter}
+                limit={limit}
+                setLimit={setLimit}
+                sortBy={sortBy}
+                setSortBy={setSortBy}
+                loading={loading}
+                error={error}
+              />
+            }
+          />
+          <Route path="/about" element={
+            <AboutPage />
+          } />
+          <Route path="/coin/:id" element={
+            <CoinsDetails />
+          } />
+          <Route path='*' element={<NotFoundPage />} /> 
+      </Routes>
     </>
   )
 }
-
 
 
 export default App
